@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bramblewick Collection — Cozy Fantasy Bundle</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,700;1,500;1,600&family=Quicksand:wght@400;500;600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --ink:#2C1F0F;
+  --parchment:#FDF6E9;
+  --parchment2:#F5E9D0;
+  --parchment3:#EDD9B5;
+  --sage:#7A9E7E;
+  --sage2:#5A7D5E;
+  --sage3:#3D5E41;
+  --gold:#C8913A;
+  --gold2:#E8B86D;
+  --gold3:#F5D99A;
+  --rose:#C07070;
+  --rose2:#9A4E5A;
+  --mist:#B8C9D4;
+  --text:#3A2A18;
+  --text2:#7A6A55;
+  --white:#FFFDF5;
+  --sh:0 8px 32px rgba(44,31,15,0.10);
+  --sh2:0 20px 60px rgba(44,31,15,0.16);
+  --glow:0 0 0 1px rgba(200,145,58,0.2),0 12px 40px rgba(200,145,58,0.18);
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Quicksand',sans-serif;
+  color:var(--text);
+  background:var(--parchment);
+  overflow-x:hidden;
+  line-height:1.7;
+}
+
+/* ===== TEXTURE OVERLAY ===== */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+  opacity:0.6;
+}
+
+.container{max-width:1100px;margin:0 auto;padding:0 28px;position:relative;z-index:1;}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-16px) rotate(4deg);}}
+@keyframes floatR{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(12px) rotate(-5deg);}}
+@keyframes shimmer{0%,100%{opacity:0.5;transform:scale(1);}50%{opacity:1;transform:scale(1.2);}}
+@keyframes twinkle{0%,100%{opacity:0.2;}50%{opacity:1;}}
+@keyframes scroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+.anim{opacity:0;animation:fadeUp 1s ease forwards;}
+
+/* ===== NAV ===== */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(253,246,233,0.88);
+  backdrop-filter:blur(14px) saturate(150%);
+  border-bottom:1px solid rgba(200,145,58,0.12);
+  padding:16px 0;
+}
+nav .container{display:flex;justify-content:space-between;align-items:center;}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.45rem;font-weight:700;
+  color:var(--ink);
+  display:flex;align-items:center;gap:10px;
+  letter-spacing:0.02em;
+}
+.logo-leaf{width:28px;height:28px;stroke:var(--sage2);}
+.nav-links{display:flex;gap:30px;list-style:none;align-items:center;}
+.nav-links a{
+  text-decoration:none;color:var(--text);
+  font-weight:500;font-size:0.92rem;
+  position:relative;transition:color .2s;
+}
+.nav-links a:not(.ncta)::after{
+  content:'';position:absolute;bottom:-5px;left:0;
+  width:0;height:1.5px;
+  background:var(--gold);transition:width .25s;
+}
+.nav-links a:not(.ncta):hover::after{width:100%;}
+.nav-links a:hover{color:var(--sage2);}
+.ncta{
+  background:linear-gradient(135deg,var(--sage) 0%,var(--sage3) 100%);
+  color:white!important;padding:10px 24px;
+  border-radius:30px;
+  box-shadow:0 4px 16px rgba(90,125,94,0.35);
+  transition:transform .25s,box-shadow .25s;
+}
+.ncta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(90,125,94,0.45);}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  padding:100px 0 80px;
+}
+
+/* Illustrated forest background */
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 100%,rgba(90,125,94,0.18),transparent),
+    radial-gradient(ellipse 40% 50% at 10% 50%,rgba(200,145,58,0.08),transparent),
+    radial-gradient(ellipse 40% 50% at 90% 40%,rgba(176,110,80,0.08),transparent),
+    linear-gradient(180deg,rgba(253,246,233,0) 0%,rgba(237,217,181,0.4) 100%);
+  z-index:0;
+}
+
+/* SVG forest silhouette */
+.forest-silhouette{
+  position:absolute;bottom:0;left:0;right:0;
+  height:55%;z-index:1;pointer-events:none;opacity:0.13;
+}
+
+/* Floating deco elements */
+.deco{
+  position:absolute;pointer-events:none;
+  animation:float 9s ease-in-out infinite;
+}
+.deco.r{animation-name:floatR;}
+.deco svg{width:100%;height:100%;}
+
+/* Stars */
+.star{
+  position:absolute;pointer-events:none;
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--gold2);
+  animation:twinkle 3s ease-in-out infinite;
+}
+
+.hero-inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:60px;align-items:center;
+  position:relative;z-index:3;
+  width:100%;
+}
+
+.hero-text .badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--white);
+  border:1px solid rgba(200,145,58,0.3);
+  color:var(--sage2);
+  padding:7px 20px;border-radius:30px;
+  font-size:0.82rem;font-weight:600;
+  letter-spacing:0.08em;
+  box-shadow:var(--sh);
+  margin-bottom:24px;
+  animation:fadeUp .7s ease forwards;
+}
+
+.hero-text h1{
+  font-family:'Playfair Display',serif;
+  font-size:3.6rem;line-height:1.12;
+  font-weight:700;color:var(--ink);
+  margin-bottom:12px;
+  animation:fadeUp .8s .1s ease forwards;opacity:0;
+}
+
+.hero-text h1 em{
+  font-style:italic;color:var(--gold);
+  font-size:3.9rem;
+}
+
+.hero-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.22rem;font-style:italic;
+  color:var(--text2);
+  margin-bottom:28px;
+  animation:fadeUp .8s .2s ease forwards;opacity:0;
+  line-height:1.6;
+}
+
+.hero-desc{
+  font-size:1rem;color:var(--text2);
+  margin-bottom:36px;max-width:480px;
+  animation:fadeUp .8s .3s ease forwards;opacity:0;
+  line-height:1.75;
+}
+
+.hero-btns{
+  display:flex;gap:14px;flex-wrap:wrap;
+  animation:fadeUp .8s .4s ease forwards;opacity:0;
+}
+
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold2) 0%,var(--gold) 100%);
+  color:var(--ink);border:none;
+  padding:16px 36px;border-radius:30px;
+  font-family:'Quicksand',sans-serif;
+  font-size:1rem;font-weight:700;
+  cursor:pointer;
+  box-shadow:0 8px 28px rgba(200,145,58,0.4);
+  transition:all .3s;position:relative;overflow:hidden;
+}
+.btn-gold::before{
+  content:'';position:absolute;top:0;left:-100%;
+  width:100%;height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,0.4),transparent);
+  transition:left .6s;
+}
+.btn-gold:hover::before{left:100%;}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(200,145,58,0.5);}
+
+.btn-outline{
+  background:transparent;
+  color:var(--ink);
+  border:1.5px solid rgba(200,145,58,0.4);
+  padding:14px 32px;border-radius:30px;
+  font-family:'Quicksand',sans-serif;
+  font-size:1rem;font-weight:600;
+  cursor:pointer;transition:all .25s;
+}
+.btn-outline:hover{background:var(--gold3);border-color:var(--gold);}
+
+/* Illustrated bundle showcase */
+.hero-visual{
+  position:relative;
+  animation:fadeUp .9s .5s ease forwards;opacity:0;
+}
+
+.bundle-stack{
+  position:relative;
+  width:100%;
+  aspect-ratio:0.85;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* Glow circle behind books */
+.stack-glow{
+  position:absolute;
+  width:75%;height:75%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(200,145,58,0.2),rgba(200,145,58,0.05) 60%,transparent 80%);
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  animation:shimmer 4s ease-in-out infinite;
+}
+
+.book-card{
+  position:absolute;
+  border-radius:12px;
+  box-shadow:var(--sh2);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-end;
+  padding:18px 14px;
+  transition:transform .4s ease;
+}
+.book-card:hover{transform:translateY(-8px) scale(1.04)!important;}
+
+.book-card .btitle{
+  font-family:'Playfair Display',serif;
+  font-size:0.78rem;font-style:italic;
+  color:white;text-align:center;
+  text-shadow:0 2px 8px rgba(0,0,0,0.4);
+  line-height:1.3;
+  font-weight:700;
+}
+
+.bc1{
+  width:42%;aspect-ratio:0.68;
+  background:linear-gradient(160deg,#7A9E7E 0%,#3D5E41 50%,#2A4030 100%);
+  top:0;left:8%;
+  transform:rotate(-8deg);z-index:2;
+}
+.bc2{
+  width:44%;aspect-ratio:0.68;
+  background:linear-gradient(160deg,#C8913A 0%,#8A5E25 50%,#5A3A15 100%);
+  top:10%;right:5%;
+  transform:rotate(6deg);z-index:2;
+}
+.bc3{
+  width:40%;aspect-ratio:0.68;
+  background:linear-gradient(160deg,#9A6878 0%,#6A3848 50%,#4A2030 100%);
+  bottom:15%;left:15%;
+  transform:rotate(3deg);z-index:3;
+}
+.journal-card{
+  width:38%;aspect-ratio:0.75;
+  background:linear-gradient(160deg,#B8C9D4 0%,#7A9EA8 50%,#4A6E78 100%);
+  bottom:8%;right:12%;
+  transform:rotate(-5deg);z-index:3;
+}
+
+/* Ornamental icons inside books */
+.book-icon{margin-bottom:10px;opacity:0.8;}
+.book-icon svg{width:36px;height:36px;stroke:white;}
+
+/* floating sparkles on hero visual */
+.sp{
+  position:absolute;
+  font-size:1rem;
+  animation:twinkle 2.5s ease-in-out infinite;
+  color:var(--gold2);
+}
+
+/* ===== SCROLL MARQUEE ===== */
+.marquee-wrap{
+  background:linear-gradient(90deg,var(--sage3),var(--sage2),var(--sage3));
+  padding:14px 0;overflow:hidden;
+  position:relative;z-index:2;
+}
+.marquee-track{
+  display:flex;gap:0;
+  animation:scroll 28s linear infinite;
+  width:max-content;
+}
+.marquee-item{
+  display:flex;align-items:center;gap:12px;
+  padding:0 28px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;font-style:italic;
+  color:rgba(255,255,255,0.9);
+  white-space:nowrap;
+}
+.marquee-dot{color:var(--gold3);font-size:1.2rem;}
+
+/* ===== SECTION BASE ===== */
+section{padding:100px 0;position:relative;}
+
+.divider{
+  display:flex;align-items:center;justify-content:center;
+  gap:16px;margin-bottom:16px;
+}
+.divider-line{
+  height:1px;width:80px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.divider svg{width:22px;height:22px;stroke:var(--gold);}
+
+.sec-tag{
+  text-align:center;
+  color:var(--sage2);font-weight:600;
+  font-size:0.82rem;letter-spacing:0.15em;
+  text-transform:uppercase;margin-bottom:10px;
+}
+.sec-title{
+  font-family:'Playfair Display',serif;
+  text-align:center;font-size:2.6rem;
+  color:var(--ink);margin-bottom:16px;
+}
+.sec-sub{
+  text-align:center;color:var(--text2);
+  max-width:560px;margin:0 auto 60px;
+  font-size:1.02rem;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:1.15rem;
+}
+
+/* ===== EBOOKS SECTION ===== */
+.ebooks-bg{
+  background:linear-gradient(180deg,transparent,rgba(90,125,94,0.06) 30%,rgba(90,125,94,0.06) 70%,transparent);
+}
+
+.ebooks-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:28px;
+}
+
+.ebook-card{
+  background:var(--white);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:var(--sh);
+  transition:transform .35s,box-shadow .35s;
+  border:1px solid rgba(200,145,58,0.08);
+}
+.ebook-card:hover{
+  transform:translateY(-10px);
+  box-shadow:var(--sh2);
+}
+
+.ebook-cover{
+  height:220px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:24px;
+  position:relative;overflow:hidden;
+}
+.ebook-cover::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,0.25),transparent 60%);
+}
+
+.ec1{background:linear-gradient(155deg,#8DAF8E 0%,#4A7055 40%,#2E4A38 100%);}
+.ec2{background:linear-gradient(155deg,#C8A068 0%,#8A6030 40%,#5A3A18 100%);}
+.ec3{background:linear-gradient(155deg,#9888A8 0%,#6A5880 40%,#3A2E50 100%);}
+
+.ebook-cover svg{
+  width:60px;height:60px;stroke:white;
+  opacity:0.9;position:relative;z-index:1;
+  margin-bottom:12px;
+}
+.ebook-cover-title{
+  font-family:'Playfair Display',serif;
+  font-style:italic;color:white;
+  font-size:1rem;text-align:center;
+  text-shadow:0 2px 12px rgba(0,0,0,0.35);
+  position:relative;z-index:1;line-height:1.3;
+}
+
+.ebook-info{padding:22px 24px;}
+.ebook-info h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.18rem;color:var(--ink);
+  margin-bottom:10px;font-style:italic;
+}
+.ebook-info p{font-size:0.92rem;color:var(--text2);line-height:1.65;}
+.ebook-tag{
+  display:inline-block;margin-top:14px;
+  background:var(--parchment2);color:var(--sage2);
+  font-size:0.75rem;font-weight:600;
+  padding:4px 12px;border-radius:20px;
+  letter-spacing:0.04em;
+}
+
+/* ===== EXTRAS SECTION ===== */
+.extras-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+
+.extra-card{
+  background:var(--white);border-radius:20px;
+  padding:32px 28px;
+  box-shadow:var(--sh);
+  border:1px solid rgba(200,145,58,0.07);
+  transition:transform .3s,box-shadow .3s;
+  text-align:center;
+}
+.extra-card:hover{transform:translateY(-8px);box-shadow:var(--sh2);}
+
+.extra-icon{
+  width:64px;height:64px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 20px;
+}
+.ei1{background:linear-gradient(135deg,#B8C9D4,#7A9EA8);}
+.ei2{background:linear-gradient(135deg,var(--gold3),var(--gold2));}
+.ei3{background:linear-gradient(135deg,#C9B8D4,#9A88A8);}
+
+.extra-icon svg{width:30px;height:30px;stroke:white;}
+.extra-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;color:var(--ink);margin-bottom:10px;
+}
+.extra-card p{font-size:0.92rem;color:var(--text2);line-height:1.65;}
+.extra-tag{
+  display:inline-block;margin-top:14px;
+  background:var(--parchment2);color:var(--sage2);
+  font-size:0.75rem;font-weight:600;
+  padding:4px 12px;border-radius:20px;
+}
+
+/* ===== GALLERY ===== */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.gallery-item{
+  aspect-ratio:3/4;border-radius:16px;
+  background:var(--parchment2);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:10px;
+  border:1.5px dashed rgba(200,145,58,0.3);
+  transition:all .3s;
+  overflow:hidden;position:relative;
+  min-height:320px;
+}
+.gallery-item img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:15px;
+}
+.gallery-item:hover{
+  border-color:var(--gold);
+  transform:translateY(-4px);
+  box-shadow:var(--sh);
+}
+.gallery-item svg{width:36px;height:36px;stroke:var(--sage2);}
+.gallery-item span{
+  font-family:'Playfair Display',serif;
+  font-size:0.88rem;font-style:italic;
+  color:var(--text2);
+}
+
+/* ===== TESTIMONIALS ===== */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.testi-card{
+  background:var(--white);border-radius:20px;
+  padding:28px;box-shadow:var(--sh);
+  border-top:3px solid var(--gold3);
+  transition:transform .3s,box-shadow .3s;
+}
+.testi-card:hover{transform:translateY(-6px);box-shadow:var(--sh2);}
+.stars{color:var(--gold);letter-spacing:3px;margin-bottom:14px;font-size:1rem;}
+.testi-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-style:italic;
+  color:var(--text);line-height:1.65;margin-bottom:20px;
+}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-av{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--sage),var(--sage3));
+  display:flex;align-items:center;justify-content:center;
+  color:white;font-family:'Playfair Display',serif;font-weight:700;
+}
+.testi-name{font-weight:600;font-size:0.9rem;color:var(--ink);}
+.testi-role{font-size:0.78rem;color:var(--text2);}
+
+/* ===== PRICING ===== */
+.pricing-bg{
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 50%,rgba(200,145,58,0.06),transparent),
+    linear-gradient(180deg,transparent,rgba(237,217,181,0.3) 30%,rgba(237,217,181,0.3) 70%,transparent);
+}
+
+.pricing-card{
+  max-width:520px;margin:0 auto;
+  background:linear-gradient(165deg,var(--white) 0%,var(--parchment2) 100%);
+  border-radius:28px;padding:52px 44px;
+  text-align:center;
+  box-shadow:var(--glow);
+  border:1px solid rgba(200,145,58,0.25);
+  position:relative;overflow:hidden;
+}
+.pricing-card::before{
+  content:'';position:absolute;
+  top:-80px;right:-80px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,145,58,0.15),transparent 70%);
+}
+.pricing-card::after{
+  content:'';position:absolute;
+  bottom:-90px;left:-90px;
+  width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(90,125,94,0.12),transparent 70%);
+}
+
+.pc-sparkle{
+  position:absolute;top:24px;right:28px;
+  width:26px;height:26px;stroke:var(--gold);
+  animation:shimmer 2.5s ease-in-out infinite;
+}
+
+.pc-label{
+  color:var(--sage2);font-weight:600;
+  font-size:0.85rem;letter-spacing:0.12em;
+  text-transform:uppercase;margin-bottom:14px;
+  position:relative;z-index:1;
+}
+
+.pc-prices{position:relative;z-index:1;margin-bottom:8px;}
+
+.pc-pkr{
+  font-family:'Playfair Display',serif;
+  font-size:3.2rem;font-weight:700;color:var(--ink);
+}
+.pc-pkr .old{
+  font-size:1.1rem;color:var(--text2);
+  text-decoration:line-through;
+  font-family:'Quicksand',sans-serif;
+  margin-right:10px;font-weight:500;
+}
+
+.pc-or{
+  display:flex;align-items:center;justify-content:center;
+  gap:12px;margin:12px 0;
+  color:var(--text2);font-size:0.82rem;
+  font-weight:600;letter-spacing:0.1em;
+}
+.pc-or .dash{width:40px;height:1px;background:var(--parchment3);}
+
+.pc-usd{
+  font-family:'Playfair Display',serif;
+  font-size:1.7rem;font-weight:600;color:var(--sage2);
+}
+.pc-usd .old{
+  font-size:0.95rem;color:var(--text2);
+  text-decoration:line-through;
+  font-family:'Quicksand',sans-serif;
+  margin-right:8px;
+}
+
+.pc-desc{
+  color:var(--text2);font-size:0.92rem;
+  margin:16px 0 28px;position:relative;z-index:1;
+}
+
+.pc-features{
+  list-style:none;text-align:left;
+  margin-bottom:32px;
+  display:flex;flex-direction:column;gap:12px;
+  position:relative;z-index:1;
+}
+.pc-features li{
+  display:flex;align-items:center;gap:12px;
+  font-size:0.95rem;color:var(--text);
+}
+.pc-check{
+  width:22px;height:22px;border-radius:50%;
+  background:linear-gradient(135deg,var(--sage),var(--sage2));
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.pc-check svg{width:12px;height:12px;stroke:white;stroke-width:3;}
+
+/* ===== PAYMENT SECTION ===== */
+.pay-box{
+  background:var(--white);
+  border-radius:28px;padding:56px;
+  box-shadow:var(--sh2);
+  border:1px solid rgba(200,145,58,0.12);
+}
+.pay-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:56px;margin-top:42px;
+}
+.pay-methods h3,.pay-right h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;color:var(--ink);
+  margin-bottom:22px;
+  display:flex;align-items:center;gap:10px;
+}
+.pay-methods h3 svg,.pay-right h3 svg{
+  width:22px;height:22px;stroke:var(--gold);
+}
+
+.pay-method{
+  display:flex;align-items:center;
+  justify-content:space-between;
+  background:var(--parchment2);
+  border-radius:14px;padding:16px 18px;
+  margin-bottom:14px;
+  transition:background .2s,transform .2s;
+}
+.pay-method:hover{background:var(--parchment3);transform:translateX(4px);}
+.pay-info{display:flex;align-items:center;gap:14px;}
+.pay-ico{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  color:white;font-family:'Playfair Display',serif;
+  font-weight:700;font-size:0.85rem;flex-shrink:0;
+}
+.jc .pay-ico{background:linear-gradient(135deg,#E07878,#A04050);}
+.ep .pay-ico{background:linear-gradient(135deg,var(--sage),var(--sage3));}
+.pay-label{font-weight:600;font-size:0.95rem;color:var(--ink);}
+.pay-detail{font-size:0.82rem;color:var(--text2);}
+
+.copy-btn{
+  background:var(--white);border:1px solid rgba(200,145,58,0.2);
+  border-radius:10px;padding:8px 16px;
+  font-size:0.78rem;font-weight:600;color:var(--sage2);
+  cursor:pointer;transition:all .2s;font-family:'Quicksand',sans-serif;
+}
+.copy-btn:hover{background:var(--sage);color:white;border-color:var(--sage);}
+
+.intl-box{
+  background:linear-gradient(135deg,var(--parchment2),var(--parchment3));
+  border-radius:14px;padding:18px 20px;
+  font-size:0.88rem;color:var(--text);
+  border-left:3px solid var(--gold);
+  line-height:1.75;margin-top:8px;
+}
+.intl-box strong{color:var(--ink);}
+
+/* WhatsApp CTA */
+.wa-box{
+  background:linear-gradient(135deg,#E8F5E9,#C8E6C9);
+  border-radius:20px;padding:28px;
+  text-align:center;
+  border:1px solid rgba(76,175,80,0.2);
+}
+.wa-box h4{
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;color:#2E7D32;margin-bottom:10px;
+}
+.wa-box p{font-size:0.9rem;color:#388E3C;margin-bottom:20px;line-height:1.65;}
+.wa-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,#4CAF50,#2E7D32);
+  color:white;border:none;
+  padding:14px 30px;border-radius:30px;
+  font-family:'Quicksand',sans-serif;
+  font-size:1rem;font-weight:600;
+  cursor:pointer;
+  box-shadow:0 8px 24px rgba(76,175,80,0.35);
+  transition:all .25s;text-decoration:none;
+}
+.wa-btn:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(76,175,80,0.45);}
+.wa-btn svg{width:22px;height:22px;fill:white;}
+
+.steps{margin-top:24px;text-align:left;}
+.step{
+  display:flex;align-items:flex-start;gap:14px;
+  margin-bottom:14px;
+}
+.step-num{
+  width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(135deg,#4CAF50,#2E7D32);
+  color:white;font-size:0.8rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:2px;
+}
+.step p{font-size:0.9rem;color:#388E3C;line-height:1.6;}
+.step strong{color:#2E7D32;}
+
+/* ===== FAQ ===== */
+.faq-list{max-width:720px;margin:0 auto;}
+.faq-item{
+  background:var(--white);border-radius:16px;
+  margin-bottom:12px;overflow:hidden;
+  box-shadow:var(--sh);transition:box-shadow .3s;
+}
+.faq-item.active{box-shadow:var(--sh2);}
+.faq-q{
+  padding:22px 28px;
+  display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;
+  font-family:'Playfair Display',serif;
+  font-size:1.02rem;color:var(--ink);font-weight:600;
+}
+.faq-ic{
+  width:30px;height:30px;border-radius:50%;
+  background:var(--parchment2);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:background .3s,transform .3s;
+}
+.faq-item.active .faq-ic{background:var(--gold);transform:rotate(45deg);}
+.faq-ic svg{width:14px;height:14px;stroke:var(--sage2);transition:stroke .3s;}
+.faq-item.active .faq-ic svg{stroke:white;}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.faq-item.active .faq-ans{max-height:200px;}
+.faq-ans p{padding:0 28px 22px;color:var(--text2);font-size:0.94rem;line-height:1.72;}
+
+/* ===== FOOTER ===== */
+footer{
+  background:linear-gradient(160deg,var(--ink) 0%,#1A0F05 100%);
+  color:var(--parchment);
+  padding:70px 0 36px;text-align:center;
+  position:relative;overflow:hidden;
+}
+footer::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent);
+}
+footer .logo{
+  color:var(--parchment);justify-content:center;
+  margin-bottom:16px;font-size:1.6rem;
+}
+footer .logo svg{stroke:var(--gold2);}
+footer .tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:1.1rem;
+  color:rgba(253,246,233,0.6);margin-bottom:24px;
+}
+.footer-links{
+  display:flex;justify-content:center;
+  gap:28px;list-style:none;margin-bottom:28px;
+}
+.footer-links a{
+  color:var(--parchment);text-decoration:none;
+  font-size:0.9rem;opacity:0.8;transition:opacity .2s;
+}
+.footer-links a:hover{opacity:1;}
+.footer-bottom{
+  border-top:1px solid rgba(253,246,233,0.08);
+  padding-top:24px;font-size:0.82rem;
+  color:rgba(253,246,233,0.35);
+}
+
+/* ===== MODAL ===== */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(44,31,15,0.6);
+  backdrop-filter:blur(6px);
+  display:none;align-items:center;
+  justify-content:center;z-index:1000;padding:20px;
+}
+.modal-overlay.active{display:flex;}
+.modal-box{
+  background:var(--parchment);border-radius:24px;
+  padding:48px 40px;max-width:440px;
+  text-align:center;box-shadow:var(--sh2);
+  border:1px solid rgba(200,145,58,0.2);
+  position:relative;animation:fadeUp .4s ease forwards;
+}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  background:var(--parchment2);border:none;
+  cursor:pointer;width:30px;height:30px;
+  border-radius:50%;color:var(--text2);
+  font-size:1.1rem;display:flex;
+  align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.modal-close:hover{background:var(--parchment3);}
+.modal-check{
+  width:64px;height:64px;border-radius:50%;
+  background:linear-gradient(135deg,var(--sage),var(--sage3));
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 20px;
+  box-shadow:0 8px 24px rgba(90,125,94,0.3);
+}
+.modal-check svg{width:32px;height:32px;stroke:white;}
+.modal-box h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;margin-bottom:10px;color:var(--ink);
+}
+.modal-box p{color:var(--text2);font-size:0.93rem;margin-bottom:24px;line-height:1.7;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;text-align:center;}
+  .hero-text h1{font-size:2.5rem;}
+  .hero-text h1 em{font-size:2.7rem;}
+  .hero-btns{justify-content:center;}
+  .hero-desc{margin-left:auto;margin-right:auto;}
+  .bundle-stack{max-width:340px;margin:0 auto;}
+  .ebooks-grid,.extras-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr;}
+  .testi-grid{grid-template-columns:1fr;}
+  .pay-grid{grid-template-columns:1fr;gap:36px;}
+  .pay-box{padding:32px 20px;}
+  .nav-links{display:none;}
+  section{padding:70px 0;}
+  .sec-title{font-size:2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div class="logo">
+      <svg class="logo-leaf" viewBox="0 0 24 24" fill="none" stroke-width="1.6">
+        <path d="M12 2c2 4 2 8 0 12-2-4-2-8 0-12z"/>
+        <path d="M12 14c4-2 8-2 10 0-4 2-8 2-10 0z"/>
+        <path d="M12 14c-4-2-8-2-10 0 4 2 8 2 10 0z"/>
+        <path d="M12 14v8"/>
+      </svg>
+Saira's Collection    </div>
+    <ul class="nav-links">
+      <li><a href="#ebooks">Ebooks</a></li>
+      <li><a href="#extras">Extras</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#pricing" class="ncta">Get the Bundle</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Forest silhouette SVG -->
+  <svg class="forest-silhouette" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax meet" fill="var(--sage3)">
+    <path d="M0,400 L0,260 Q40,180 80,220 L90,160 Q120,80 150,140 L160,60 Q190,0 220,70 L240,120 Q270,80 290,150 L310,80 Q340,20 370,100 L390,140 Q420,60 450,130 L470,70 Q500,10 530,90 L550,150 Q580,80 610,160 L630,100 Q660,40 690,120 L720,80 Q750,20 780,110 L800,160 Q840,70 870,150 L900,90 Q930,30 960,120 L990,160 Q1020,80 1050,150 L1080,80 Q1110,20 1140,100 L1170,150 Q1200,70 1230,160 L1260,100 Q1290,40 1320,130 L1350,80 Q1380,20 1410,100 L1440,140 L1440,400 Z"/>
+  </svg>
+
+  <!-- Floating decorations -->
+  <div class="deco" style="top:12%;left:4%;width:52px;height:52px;animation-duration:10s;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold2)" stroke-width="1.3"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/></svg>
+  </div>
+  <div class="deco r" style="top:20%;right:6%;width:40px;height:40px;animation-duration:12s;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="var(--rose)" stroke-width="1.3"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+  </div>
+  <div class="deco" style="top:65%;left:2%;width:46px;height:46px;animation-duration:8.5s;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="1.3"><path d="M12 2c2 4 2 8 0 12-2-4-2-8 0-12z"/><path d="M12 14c4-2 8-2 10 0-4 2-8 2-10 0z"/></svg>
+  </div>
+  <div class="deco r" style="bottom:20%;right:3%;width:48px;height:48px;animation-duration:11s;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.3"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/></svg>
+  </div>
+
+  <!-- Twinkling stars -->
+  <div class="star" style="top:18%;left:22%;animation-delay:0s;"></div>
+  <div class="star" style="top:30%;left:70%;animation-delay:.8s;width:4px;height:4px;"></div>
+  <div class="star" style="top:55%;left:35%;animation-delay:1.4s;"></div>
+  <div class="star" style="top:40%;right:25%;animation-delay:.4s;width:5px;height:5px;"></div>
+<div class="star" style="top:72%;left:60%;animation-delay:1.8s;width:4px;height:4px;"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/></svg>
+          The Cozy Fantasy Bundle
+        </div>
+        <h1>The <em>Saira's </em> Collection</h1>
+        <p class="hero-tagline">"Where lanterns light themselves and magic smells like old books and rain."</p>
+        <p class="hero-desc">A handcrafted bundle of cozy fantasy ebooks, a magical Bloom Journal app, a guided workbook, dreamy wallpapers & stickers — everything you need to slip into a softer, more magical world.</p>
+        <div class="hero-btns">
+          <button class="btn-gold" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">✨ Get the Bundle</button>
+          <button class="btn-outline" onclick="document.getElementById('ebooks').scrollIntoView({behavior:'smooth'})">See What's Inside</button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="bundle-stack">
+          <div class="stack-glow"></div>
+
+          <!-- Sparkles on visual -->
+          <div class="sp" style="top:8%;left:20%;animation-delay:.3s;">✦</div>
+          <div class="sp" style="top:15%;right:18%;animation-delay:1.1s;font-size:.7rem;">✦</div>
+          <div class="sp" style="bottom:20%;left:10%;animation-delay:.7s;font-size:.8rem;">✦</div>
+          <div class="sp" style="bottom:30%;right:8%;animation-delay:1.6s;">✦</div>
+          <div class="sp" style="top:50%;left:50%;animation-delay:2s;font-size:.6rem;">✦</div>
+
+          <!-- Book 1 — The Cottage at Whisper Wood -->
+         <div class="book-card bc1">
+  <img src="ebook1_page-0001.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9;border-radius:12px;">
+  <div class="book-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg></div>
+  <div class="btitle">The Cottage at<br>Whisper Wood</div>
+</div>
+
+          <!-- Book 2 — The Tea Shop -->
+          <div class="book-card bc2">
+  <img src="ebook2-images-0.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9;border-radius:12px;">
+  <div class="book-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><path d="M17 8h1a4 4 0 010 8h-1"/><path d="M3 8h14v9a4 4 0 01-4 4H7a4 4 0 01-4-4V8z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></div>
+  <div class="btitle">The Tea Shop<br>Beyond the Wood</div>
+</div>
+
+          <!-- Book 3 — The Lantern Cottage -->
+          <div class="book-card bc3">
+  <img src="BOOK3LANTERN.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9;border-radius:12px;">
+  <div class="book-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v11m0 0H5m4 0h10m0-11v11m0 0H5.5"/><circle cx="12" cy="17" r="1"/></svg></div>
+  <div class="btitle">The Lantern Cottage<br>Moonvillow Lake</div>
+</div>
+
+          <!-- Journal card -->
+          <div class="book-card journal-card">
+  <img src="bloomappkipictosell.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9;border-radius:12px;">
+  <div class="book-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/><path d="M12 14v8"/></svg></div>
+  <div class="btitle">Bloom Journal<br>Web App</div>
+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-dot">✦</span> 3 Cozy Fantasy Ebooks</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Bloom Journal Web App</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Guided Journal Workbook</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Magical Wallpapers</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Aesthetic Stickers</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Lifetime Access</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> 3 Cozy Fantasy Ebooks</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Bloom Journal Web App</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Guided Journal Workbook</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Magical Wallpapers</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Aesthetic Stickers</div>
+    <div class="marquee-item"><span class="marquee-dot">✦</span> Lifetime Access</div>
+  </div>
+</div>
+
+<!-- EBOOKS -->
+<section id="ebooks" class="ebooks-bg">
+  <div class="container">
+    <div class="divider"><div class="divider-line"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/></svg><div class="divider-line"></div></div>
+    <div class="sec-tag">The Stories</div>
+    <h2 class="sec-title">Three Cozy Fantasy Ebooks</h2>
+    <p class="sec-sub">Slip into enchanted worlds where cottages have feelings, tea shops exist between worlds, and lanterns light themselves for you.</p>
+<div class="ebooks-grid">
+  <div class="ebook-card anim" style="animation-delay:.1s;">
+    <div class="ebook-cover ec1">
+      <img src="ebook1_page-0001.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;">
+    </div>
+    <div class="ebook-info">
+      <h3>The Cottage at Whisper Wood</h3>
+      <p>A young woman inherits a cottage at the edge of a whispering forest and discovers it holds more magic than she ever imagined — including a garden that grows answers.</p>
+      <span class="ebook-tag">Cozy Fantasy · PDF</span>
+    </div>
+  </div>
+
+  <div class="ebook-card anim" style="animation-delay:.2s;">
+    <div class="ebook-cover ec2">
+      <img src="ebook2-images-0.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;">
+    </div>
+    <div class="ebook-info">
+      <h3>The Tea Shop Beyond the Wood</h3>
+      <p>Hidden between two pine trees is a tea shop that only appears when you truly need it. Each cup brewed there carries a memory, a message, or a little bit of courage.</p>
+      <span class="ebook-tag">Cozy Fantasy · PDF</span>
+    </div>
+  </div>
+
+  <div class="ebook-card anim" style="animation-delay:.3s;">
+    <div class="ebook-cover ec3">
+      <img src="BOOK3LANTERN.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;">
+    </div>
+    <div class="ebook-info">
+      <h3>The Lantern Cottage, Moonvillow Lake</h3>
+      <p>A lakeside cottage where lanterns light themselves at dusk, the water reflects stars that don't exist — and the previous owner left letters that are still being written.</p>
+      <span class="ebook-tag">Cozy Fantasy · PDF</span>
+    </div>
+  </div>
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXTRAS -->
+<section id="extras">
+  <div class="container">
+    <div class="divider"><div class="divider-line"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/></svg><div class="divider-line"></div></div>
+    <div class="sec-tag">Also Included</div>
+    <h2 class="sec-title">The Full Magical Bundle</h2>
+    <p class="sec-sub">Beyond the stories — tools and treasures to carry the Bramblewick magic into your everyday life.</p>
+
+    <div class="extras-grid">
+      <div class="extra-card anim" style="animation-delay:.1s;">
+        <div class="extra-icon ei1">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M8 14h2M8 17h5"/></svg>
+        </div>
+        <h3>Bloom Journal Web App</h3>
+        <p>A beautiful browser-based journal with mood tracking, prompts, habit tracker, and an enchanted aesthetic — accessible from any device, any time.</p>
+        <span class="extra-tag">Web App</span>
+      </div>
+
+      <div class="extra-card anim" style="animation-delay:.2s;">
+        <div class="extra-icon ei2">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 013 3L12 15l-4 1 1-4z"/></svg>
+        </div>
+        <h3>Guided Journal Workbook</h3>
+        <p>Thoughtful Bramblewick-themed prompts for reflection, storytelling, and quiet mornings. Print it or use it in your browser — however you like to write.</p>
+        <span class="extra-tag">PDF</span>
+      </div>
+
+      <div class="extra-card anim" style="animation-delay:.3s;">
+        <div class="extra-icon ei3">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"/></svg>
+        </div>
+        <h3>Wallpapers & Stickers</h3>
+        <p>A set of dreamy cottagecore wallpapers for your phone and desktop, plus printable and digital stickers featuring Bramblewick art and quote designs.</p>
+        <span class="extra-tag">Digital Assets</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="background:linear-gradient(180deg,transparent,rgba(90,125,94,0.05) 20%,rgba(90,125,94,0.05) 80%,transparent);">
+  <div class="container">
+    <div class="divider"><div class="divider-line"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/></svg><div class="divider-line"></div></div>
+    <div class="sec-tag">A Peek Inside</div>
+    <h2 class="sec-title">A glimpse of the magic</h2>
+    <p class="sec-sub">Replace placeholders with your real screenshots from Cloudinary — the fallback placeholder shows until then.</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="ebook1_page-0001.jpg" alt="The Cottage at Whisper Wood" style="width:100%;height:100%;object-fit:cover;border-radius:15px;" style="width:100%;height:100%;object-fit:cover;border-radius:15px;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;display:flex;">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>The Cottage at Whisper Wood</span>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="ebook2-images-0.jpg" alt="Ebook 2 cover" style="width:100%;height:100%;object-fit:cover;border-radius:15px;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;display:flex;">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>The Tea Shop Beyond the Wood</span>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="ebook3-images-0.jpg" alt="Ebook 3 cover" style="width:100%;height:100%;object-fit:cover;border-radius:15px;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;display:flex;">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>The Lantern Cottage</span>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="bloomappkipictosell.png" alt="Bloom Journal App" style="width:100%;height:100%;object-fit:cover;border-radius:15px;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;display:flex;">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Bloom Journal App</span>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="pic 2.png" alt="Wallpapers" style="width:100%;height:100%;object-fit:cover;border-radius:15px;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;display:flex;">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Magical Wallpapers</span>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="pic9.png" alt="Stickers" style="width:100%;height:100%;object-fit:cover;border-radius:15px;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;display:flex;">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Aesthetic Stickers</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- TESTIMONIALS -->
+<section>
+  <div class="container">
+    <div class="divider"><div class="divider-line"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/></svg><div class="divider-line"></div></div>
+    <div class="sec-tag">Reader Love</div>
+    <h2 class="sec-title">What readers are saying</h2>
+    <p class="sec-sub">Placeholder reviews — swap with real ones as they come in.</p>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"I read The Cottage at Whisper Wood in one evening under a blanket with tea. I haven't felt that cozy in years. Absolutely magical."</p>
+        <div class="testi-author">
+          <div class="testi-av">Z</div>
+          <div><div class="testi-name">Zara M.</div><div class="testi-role">Verified buyer</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"The Bloom Journal app is genuinely one of the most beautiful things I've used. The bundle is worth it for that alone, and the stickers are adorable."</p>
+        <div class="testi-author">
+          <div class="testi-av">S</div>
+          <div><div class="testi-name">Sara K.</div><div class="testi-role">Verified buyer</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"The Tea Shop ebook made me cry happy tears. Bought this as a treat to myself and it really was exactly that — a treat."</p>
+        <div class="testi-author">
+          <div class="testi-av">A</div>
+          <div><div class="testi-name">Amna T.</div><div class="testi-role">Verified buyer</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing-bg">
+  <div class="container">
+    <div class="divider"><div class="divider-line"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/></svg><div class="divider-line"></div></div>
+    <div class="sec-tag">Get the Bundle</div>
+    <h2 class="sec-title">One bundle, endless cozy evenings</h2>
+    <p class="sec-sub">Everything in the Saira's Collection, yours forever — one simple payment.</p>
+
+    <div class="pricing-card anim">
+      <svg class="pc-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/></svg>
+      <div class="pc-label">The Saira's Collection</div>
+      <div class="pc-prices">
+        <div class="pricing-amount-row" style="display:flex;align-items:baseline;justify-content:center;">
+          <div class="pc-pkr"><span class="old">Rs 4,500</span>Rs 1,999</div>
+        </div>
+        <div class="pc-or"><div class="dash"></div>for international buyers<div class="dash"></div></div>
+        <div class="pc-usd"><span class="old">$16</span>$7 USD</div>
+      </div>
+      <p class="pc-desc">One-time payment · Lifetime access · Delivered via WhatsApp</p>
+      <ul class="pc-features">
+        <li><span class="pc-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg></span>The Cottage at Whisper Wood (ebook)</li>
+        <li><span class="pc-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg></span>The Tea Shop Beyond the Wood (ebook)</li>
+        <li><span class="pc-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg></span>The Lantern Cottage, Moonvillow Lake (ebook)</li>
+        <li><span class="pc-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg></span>Bloom Journal web app access</li>
+        <li><span class="pc-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg></span>Guided journal workbook (PDF)</li>
+        <li><span class="pc-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg></span>Magical wallpapers + aesthetic stickers</li>
+        <li><span class="pc-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg></span>Free lifetime updates</li>
+      </ul>
+      <button class="btn-gold" style="width:100%;font-size:1.05rem;" onclick="document.getElementById('payment').scrollIntoView({behavior:'smooth'})">✨ Proceed to Payment</button>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section id="payment">
+  <div class="container">
+    <div class="divider"><div class="divider-line"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/></svg><div class="divider-line"></div></div>
+    <div class="sec-tag">Payment</div>
+    <h2 class="sec-title">Complete your purchase</h2>
+    <p class="sec-sub">Send your payment, then message us on WhatsApp with the screenshot — we'll send your bundle within a few hours.</p>
+
+    <div class="pay-box">
+      <div class="pay-grid">
+
+        <!-- Payment Methods -->
+        <div class="pay-methods">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            Payment methods
+          </h3>
+
+          <div class="pay-method jc">
+            <div class="pay-info">
+              <div class="pay-ico">JC</div>
+              <div>
+                <div class="pay-label">JazzCash — Rs 1,999</div>
+                <div class="pay-detail">03266379507 · Saira Habib</div>
+              </div>
+            </div>
+            <button class="copy-btn" onclick="copyText('03266379507',this)">Copy</button>
+          </div>
+
+          <div class="pay-method ep">
+            <div class="pay-info">
+              <div class="pay-ico">EP</div>
+              <div>
+                <div class="pay-label">Easypaisa — Rs 1,999</div>
+                <div class="pay-detail">03266379507 · Saira Habib</div>
+              </div>
+            </div>
+            <button class="copy-btn" onclick="copyText('03266379507',this)">Copy</button>
+          </div>
+
+          <div class="intl-box">
+            <strong>🌍 International buyers ($7 USD):</strong> Pay via Binance (USDT · ID: <strong>1016803971</strong>) or Payoneer.<br>
+            Email: <strong>sairahabib617@gmail.com</strong><br>
+            Message us on WhatsApp first to confirm details before sending.
+          </div>
+        </div>
+
+        <!-- WhatsApp Submission -->
+        <div class="pay-right">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+            Send payment proof
+          </h3>
+
+          <div class="wa-box">
+            <h4>📲 Send via WhatsApp</h4>
+            <p>After paying, tap the button below. WhatsApp will open with your details ready — just attach your payment screenshot and hit send!</p>
+            <a class="wa-btn" id="waBtn" href="#" onclick="openWhatsApp(event)">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.118 1.528 5.847L0 24l6.348-1.501A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.882a9.87 9.87 0 01-5.031-1.378l-.36-.214-3.742.885.936-3.63-.235-.374A9.846 9.846 0 012.118 12C2.118 6.532 6.532 2.118 12 2.118c5.469 0 9.882 4.413 9.882 9.882 0 5.468-4.413 9.882-9.882 9.882z"/></svg>
+              Send on WhatsApp
+            </a>
+          </div>
+
+          <div class="steps" style="margin-top:22px;">
+            <div class="step">
+              <div class="step-num">1</div>
+              <p>Pay <strong>Rs 1,999</strong> (or <strong>$7 USD</strong>) using JazzCash, Easypaisa, Binance, or Payoneer</p>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <p>Tap <strong>"Send on WhatsApp"</strong> — it opens a pre-filled message with your order details</p>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <p>Attach your <strong>payment screenshot</strong> and hit send</p>
+            </div>
+            <div class="step">
+              <div class="step-num">4</div>
+              <p>We verify and send your <strong>full bundle download link</strong> within a few hours 🌿</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:linear-gradient(180deg,transparent,rgba(90,125,94,0.05) 20%,rgba(90,125,94,0.05) 80%,transparent);">
+  <div class="container">
+    <div class="divider"><div class="divider-line"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/></svg><div class="divider-line"></div></div>
+    <div class="sec-tag">Questions</div>
+    <h2 class="sec-title">Frequently asked questions</h2>
+    <p class="sec-sub">Everything you need to know before you buy.</p>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How will I receive my bundle?
+          <div class="faq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="faq-ans"><p>After you send your payment screenshot via WhatsApp, we verify it and reply with your complete bundle — download links for all ebooks, the workbook, wallpapers, stickers, and your Bloom Journal app link — usually within 1–6 hours.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Are the ebooks real stories or templates?
+          <div class="faq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="faq-ans"><p>They are original cozy fantasy stories — not templates. Each one is a beautifully designed PDF ebook you can read right in your browser, no app needed.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Can I use this on my phone?
+          <div class="faq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="faq-ans"><p>Yes — everything is fully responsive. The ebooks, Bloom Journal app, and workbook all work beautifully on mobile, tablet, and desktop.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">I'm an international buyer — how do I pay?
+          <div class="faq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="faq-ans"><p>International buyers pay $7 USD via Binance (USDT) or Payoneer. Please message us on WhatsApp or Instagram before sending so we can confirm the details.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Is this a one-time payment?
+          <div class="faq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="faq-ans"><p>Yes — one payment, lifetime access. No subscriptions, no hidden fees. Future updates are included free.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Can I get a refund?
+          <div class="faq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="faq-ans"><p>Because this is a digital product delivered instantly, we don't offer refunds after delivery. But if something isn't working, reach out and we'll sort it out.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" style="width:26px;height:26px;">
+        <path d="M12 2c2 4 2 8 0 12-2-4-2-8 0-12z"/>
+        <path d="M12 14c4-2 8-2 10 0-4 2-8 2-10 0z"/>
+        <path d="M12 14c-4-2-8-2-10 0 4 2 8 2 10 0z"/>
+        <path d="M12 14v8"/>
+      </svg>
+      Saira's Collection
+    </div>
+    <p class="tagline">"Where the lanterns light themselves, and magic is always just around the corner."</p>
+    <ul class="footer-links">
+      <li><a href="https://www.instagram.com/sairas_collection786?igsh=cGIwNTQ5ZGswbXY5" target="_blank">Instagram</a></li>
+      <li><a href="#" onclick="openWhatsApp(event)">WhatsApp</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+    </ul>
+    <div class="footer-bottom">© 2026 Saira's Collection· All rights reserved · Made with 🌿 and a cup of tea</div>
+  </div>
+</footer>
+
+<script>
+  const WA_NUMBER = '923266379507'; // 92 = Pakistan, no + or 0
+
+  function openWhatsApp(e) {
+    if(e) e.preventDefault();
+    const msg = `🌿 *Bramblewick Bundle — Payment Proof*\n\nHi! I've made my payment for the Bramblewick Collection.\n\n📦 Bundle: The Bramblewick Collection\n💳 Amount paid: [write Rs 1,999 or $7 USD]\n🏦 Payment method: [JazzCash / Easypaisa / Binance / Payoneer]\n🔖 Transaction ID: [your TXN ID]\n📧 My email: [your email]\n\n📎 Payment screenshot attached below ↓`;
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    document.querySelectorAll('.faq-item').forEach(i => {
+      if(i !== item) i.classList.remove('active');
+    });
+    item.classList.toggle('active');
+  }
+
+  function copyText(text, btn) {
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied! ✓';
+      setTimeout(() => btn.textContent = orig, 1800);
+    });
+  }
+</script>
+</body>
+</html>
